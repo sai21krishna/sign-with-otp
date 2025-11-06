@@ -1,0 +1,12 @@
+/* Styles specific to SignIn page */
+
+.forgot-password {
+  color: var(--primary-2);
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.92rem;
+  margin: 6px 0 10px 0;
+}
+.forgot-password:hover {
+  text-decoration: underline;
+}

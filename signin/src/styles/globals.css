@@ -1,0 +1,294 @@
+/* Global/shared styles extracted from App.css */
+
+/* Input group with leading/trailing icons (shared) */
+.input-group {
+  position: relative;
+}
+.input-group .input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  pointer-events: none;
+}
+.input-group input {
+  padding-left: 40px; /* make room for icon */
+  width: 100%; /* ensure input spans full group width for consistent sizing */
+}
+/* Trailing actionable icon (e.g., show/hide password) */
+.input-group .input-trailing {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+}
+.input-group .input-trailing:hover {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+.input-group.has-trailing input {
+  padding-right: 42px; /* avoid overlap with trailing icon */
+}
+
+:root {
+  --bg: #0a3d91; /* start blue */
+  --bg2: #0d6adf; /* end blue */
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --primary: #0b54c2; /* button gradient start */
+  --primary-2: #0d6adf; /* button gradient end */
+  --primary-hover: #094aa9;
+  --ring: rgba(13, 106, 223, 0.35);
+  --error: #dc2626;
+  --success: #16a34a;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  background: linear-gradient(115deg, #2da6af 0%, #571e8f 100%);
+  background-size: 200% 200%; /* enable subtle background animation */
+  animation: bg-shift 14s ease-in-out infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  position: relative;
+  overflow: hidden;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+  position: relative;
+}
+
+/* Subtle dotted grid overlay */
+.app-container::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(#0a2e6a33 1px, transparent 1.5px);
+  background-size: 12px 12px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.form-container {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+  border: 0;
+  transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+  overflow: hidden;
+  max-height: 90vh;            /* allow internal scroll if content is tall */
+  overflow-y: auto;
+  /* entrance animation */
+  opacity: 0;
+  transform: translateY(8px);
+  animation: card-in 500ms cubic-bezier(.2,.65,.3,1) 100ms forwards;
+}
+.form-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+}
+
+/* Ensure Sign In and Sign Up panels have a constant size */
+.auth-fixed {
+  height: 500px;              /* make box size constant across views */
+  max-height: 90vh;  
+  width: 350px; 
+  max-width: 90vh;        /* still respect very small screens */
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 1.25rem;
+  color: var(--text);
+  font-size: 1.5rem;
+  letter-spacing: .2px;
+}
+
+/* Tabs: Login | Signup in App.jsx */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f3f4f6;
+  padding: 6px;
+  border-radius: 999px;
+  gap: 6px;
+  margin: 0 auto 16px auto;
+  width: 100%;
+  position: sticky;    /* keep tabs visible while scrolling long forms */
+  top: 0;
+  z-index: 2;
+  /* create white backdrop to avoid content shining through when sticky */
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+}
+.tab {
+  border: none;
+  background: transparent;
+  color: #4b5563;
+  padding: 10px 0;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .2s ease, transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.tab.active {
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(13,106,223,.35);
+  transform: translateY(-1px);
+}
+
+h4 {
+  margin: .75rem 0 .25rem;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+input, select {
+  padding: 12px 12px;
+  margin: 8px 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+  height: 48px; /* standardize input height to match password fields */
+}
+input::placeholder {
+  color: #9ca3af;
+}
+input:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+/* Keyframes used globally */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shine {
+  from { transform: translateX(-120%) rotate(25deg); }
+  to   { transform: translateX(220%) rotate(25deg); }
+}
+@keyframes bg-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+button {
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform .06s ease, background .2s ease, box-shadow .2s ease;
+}
+.btn-primary {
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  box-shadow: 0 8px 18px rgba(13, 54, 110, 0.35);
+  position: relative;
+  overflow: hidden; /* for shine effect */
+}
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(0.95);
+  box-shadow: 0 10px 22px rgba(12, 49, 97, 0.4);
+}
+/* Button shine sweep */
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -50%;
+  height: 300%;
+  width: 50%;
+  background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.25) 50%, rgba(255,255,255,0) 100%);
+  transform: rotate(25deg);
+  opacity: 0;
+}
+.btn-primary:hover::after {
+  opacity: 1;
+  animation: shine 900ms ease;
+}
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: .75; cursor: not-allowed; }
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+  text-decoration: none;
+  padding: 0;
+  font-weight: 600;
+}
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.checkbox {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px; /* space between checkbox and text */
+}
+
+.error {
+  color: var(--error);
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  margin: 6px 0;
+}
+
+.info {
+  color: var(--success);
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 420px) {
+  .app-container { padding: 14px; }
+  .form-container { padding: 1.25rem; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* Optional: nicer thin scrollbar inside the card */
+.form-container::-webkit-scrollbar { width: 8px; }
+.form-container::-webkit-scrollbar-thumb {
+  background: #e5e7eb;
+  border-radius: 8px;
+}
+.form-container { scrollbar-width: thin; scrollbar-color: #e5e7eb transparent; }

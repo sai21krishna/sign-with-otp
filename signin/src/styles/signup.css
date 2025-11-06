@@ -1,0 +1,110 @@
+/* Styles specific to SignUp page */
+
+/* Password strength UI */
+.pwd-strength-block {
+  margin: 6px 0 2px;
+}
+.pwd-meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+.pwd-meter-bar {
+  flex: 1;
+  height: 10px;
+  background: #f3f4f6;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.pwd-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: #ef4444; /* default red; overridden inline based on score */
+  transition: width .2s ease, background .2s ease;
+}
+.pwd-meter-label {
+  min-width: 60px;
+  text-transform: capitalize;
+  color: #6b7280;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.pwd-checklist {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.pwd-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin: 3px 0;
+}
+.pwd-checklist .icon {
+  width: 18px;
+  height: 18px;
+  color: #d1d5db; /* gray until satisfied */
+}
+.pwd-checklist li.ok {
+  color: #111827;
+}
+.pwd-checklist li.ok .icon {
+  color: #16a34a; /* green */
+}
+
+/* SignUp mobile row */
+.mobile-input {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+  align-items: center;
+  width: 100%;
+}
+.mobile-input select {
+  padding: 0 12px; /* remove vertical padding to keep exact height */
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  height: 48px; /* match input height */
+  line-height: 48px;
+}
+.mobile-input input {
+  flex: 1;
+}
+.mobile-input .country-code {
+  flex: 0 0 100px;
+  width: 100px;
+  min-width: 100px;
+  max-width: 35%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: width .2s ease;
+}
+.mobile-input .country-code {
+  height: 48px;
+  padding: 0 12px;
+  line-height: 48px;
+}
+.mobile-input .country-code:focus {
+  width: 220px; /* temporarily expand so full text is visible */
+}
+.mobile-input .input-group {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  min-width: 0;
+}
+.mobile-input .input-group input {
+  height: 100%;
+  width: 100%;
+}
+
+/* Stack on very small screens */
+@media (max-width: 360px) {
+  .mobile-input { flex-direction: column; }
+  .mobile-input .country-code { width: 100%; }
+}

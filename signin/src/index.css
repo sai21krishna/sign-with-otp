@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* Enable smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ensure body can scroll */
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
